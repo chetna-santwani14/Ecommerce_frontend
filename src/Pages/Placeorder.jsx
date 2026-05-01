@@ -9,8 +9,29 @@ const Placeorder = () => {
   const { navigate } = useContext(ShopContext);
   const [method, setMethod] = useState('cod');
 
+  const [formData,setFormData]=useState({
+    firstName:"",
+    lastName:"",
+    email:"",
+    street:"",
+    city:"",
+    state:"",
+    zipcode:"",
+    country:"",
+    phone:"",
+  })
+  const onChangeHandler=(event)=>{
+    const name=event.target.name
+    const value=event.target.value
+
+    setFormData(data=>({...data,[name]:value}))
+
+  }
+  const onSubmitHandler=(event)=>{
+    event.preventDefault()
+  }
   return (
-    <div className='border-t pt-5 sm:pt-14 px-4 sm:px-[5vw] md:px-[7vw] lg:px-[9vw]'>
+    <form onSubmit={onSubmitHandler} className='border-t pt-5 sm:pt-14 px-4 sm:px-[5vw] md:px-[7vw] lg:px-[9vw]'>
       <div className='flex flex-col sm:flex-row justify-between gap-4 sm:gap-8'>
         {/* Left side - Delivery Information */}
         <div className='w-full sm:w-1/2'>
@@ -20,37 +41,42 @@ const Placeorder = () => {
           
           <div className='flex flex-col gap-3'>
             <div className='flex gap-3'>
-              <input 
-                type="text" 
+              <input required onChange={onChangeHandler} name='firstName'
+               value={formData.firstName} type="text" 
                 placeholder='First name'
                 className='border border-gray-300 rounded py-1.5 px-3.5 w-1/2'
               />
-              <input 
+              <input required onChange={onChangeHandler} name='lastName'
+               value={formData.lastName}
                 type="text" 
                 placeholder='Last name'
                 className='border border-gray-300 rounded py-1.5 px-3.5 w-1/2'
               />
             </div>
 
-            <input 
+            <input required onChange={onChangeHandler} name='email'
+               value={formData.email}
               type="email" 
               placeholder='Email address'
               className='border border-gray-300 rounded py-1.5 px-3.5 w-full'
             />
 
-            <input 
+            <input required onChange={onChangeHandler} name='street'
+               value={formData.street}
               type="text" 
               placeholder='Street'
               className='border border-gray-300 rounded py-1.5 px-3.5 w-full'
             />
 
             <div className='flex gap-3'>
-              <input 
+              <input required onChange={onChangeHandler} name='city'
+               value={formData.city}
                 type="text" 
                 placeholder='City'
                 className='border border-gray-300 rounded py-1.5 px-3.5 w-1/2'
               />
-              <input 
+              <input required onChange={onChangeHandler} name='state'
+               value={formData.state}
                 type="text" 
                 placeholder='State'
                 className='border border-gray-300 rounded py-1.5 px-3.5 w-1/2'
@@ -58,19 +84,22 @@ const Placeorder = () => {
             </div>
 
             <div className='flex gap-3'>
-              <input 
+              <input required onChange={onChangeHandler} name='zipcode'
+               value={formData.zipcode}
                 type="text" 
                 placeholder='Zip code'
                 className='border border-gray-300 rounded py-1.5 px-3.5 w-1/2'
               />
-              <input 
-                type="text" 
+              <input required 
+                type="text" onChange={onChangeHandler} name='country'
+               value={formData.country}
                 placeholder='Country'
                 className='border border-gray-300 rounded py-1.5 px-3.5 w-1/2'
               />
             </div>
 
-            <input 
+            <input required onChange={onChangeHandler} name='phone'
+               value={formData.phone}
               type="text" 
               placeholder='Phone'
               className='border border-gray-300 rounded py-1.5 px-3.5 w-full'
@@ -90,7 +119,7 @@ const Placeorder = () => {
             </div>
 
             {/* Payment Methods */}
-            <div className='flex flex-col gap-3 lg:flex-row'>
+            <div className='flex flex-col gap-3 '>
               {/* Stripe */}
               <div 
                 onClick={() => setMethod('stripe')}
@@ -120,7 +149,7 @@ const Placeorder = () => {
             </div>
 
             <div className='w-full text-end mt-8'>
-              <button className='bg-black text-white px-16 py-3 text-sm' onClick={()=>navigate('/orders')}>PLACE ORDER</button>
+              <button type='submit'className='bg-black text-white px-16 py-3 text-sm' >PLACE ORDER</button>
             </div>
           </div>
         </div>
@@ -130,7 +159,7 @@ const Placeorder = () => {
       <div className='mt-20'>
         <NewsLetter />
       </div>
-    </div>
+    </form>
   )
 }
 

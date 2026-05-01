@@ -34,6 +34,14 @@ const ShopContextProvider = (props) => {
     }
 
     setCartItems(cartData);
+    if(token){
+      try {
+        let response=await axios.post(backendURL+'/api/cart/add',{itemId,size},{headers:{token}})
+        console.log(response)
+      } catch (error) {
+        console.log(error.message)
+      }
+    }
   };
 
   const getCartCount = () => {
@@ -60,6 +68,16 @@ const ShopContextProvider = (props) => {
 
     cartData[itemId][size] = quantity;
     setCartItems(cartData);
+    if(token){
+      try {
+        let response=await axios.post(backendURL+'/api/cart/update',{itemId,size},{headers:{token}})
+        console.log(response)
+      } catch (error) {
+        console.log(error.message)
+      }
+    }
+
+
   };
   const getCartAmount = () => {
     let totalAmount = 0;
@@ -92,12 +110,24 @@ const ShopContextProvider = (props) => {
     }
 
   }
+  const getUserCart=async (token)=>{
+    try {
+      const response=await axios.post(backendURL+'/api/cart/get',{},{headers:{token}})
+      if(response.data.success){
+        setCartItems(response.data.cartData)
+      }
+    } catch (error) {
+      console.log(error)
+      toast.error(error.message)
+    }
+  }
   useEffect(()=>{
     getProducts();
   },[])
   useEffect(()=>{
     if(!token && localStorage.getItem('token')){
       setToken(localStorage.getItem("token"))
+      getUserCart(localStorage.getItem("token"))
     }
   },[])
 
@@ -114,7 +144,7 @@ const ShopContextProvider = (props) => {
     cartItems,
     setCartItems,
     getCartCount,
-    updateQuantity, getCartAmount, navigate,token,setToken
+    updateQuantity, getCartAmount, navigate,token,setToken,getUserCart
   };
   return (
     <ShopContext.Provider value={value}>{props.children}</ShopContext.Provider>
